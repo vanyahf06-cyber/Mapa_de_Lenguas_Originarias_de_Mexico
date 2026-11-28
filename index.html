@@ -23,138 +23,59 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0A192F;
-            color: #E6F1FF;
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #0A192F;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #233554;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #64FFDA;
-        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0A192F; color: #E6F1FF; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0A192F; }
+        ::-webkit-scrollbar-thumb { background: #233554; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64FFDA; }
 
         .leaflet-popup-content-wrapper {
-            background: #112240 !important;
-            color: #E6F1FF !important;
-            border: 1px solid #233554;
-            border-radius: 12px !important;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
-            padding: 0;
+            background: #112240 !important; color: #E6F1FF !important; border: 1px solid #233554;
+            border-radius: 12px !important; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5) !important; padding: 0;
             width: 340px !important;
         }
+        .leaflet-popup-content { margin: 12px !important; width: auto !important; }
+        .leaflet-popup-tip { background: #112240 !important; border: 1px solid #233554; }
+        .leaflet-container a.leaflet-popup-close-button { color: #8892B0 !important; padding: 8px 8px 0 0 !important; }
+        .leaflet-container a.leaflet-popup-close-button:hover { color: #64FFDA !important; }
+        .leaflet-container { background: #0d1b2a !important; }
 
-        .leaflet-popup-content {
-            margin: 12px !important;
-            width: auto !important;
-        }
-
-        .leaflet-popup-tip {
-            background: #112240 !important;
-            border: 1px solid #233554;
-        }
-
-        .leaflet-container a.leaflet-popup-close-button {
-            color: #8892B0 !important;
-            padding: 8px 8px 0 0 !important;
-        }
-
-        .leaflet-container a.leaflet-popup-close-button:hover {
-            color: #64FFDA !important;
-        }
-
-        .leaflet-container {
-            background: #0d1b2a !important;
-        }
-
-        /* Estilos para los textos enriquecidos en los modales (Evita que Tailwind los borre) */
-        .rich-text h2 {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #FDCB6E;
-            margin-top: 1rem;
-            margin-bottom: 0.5rem;
-            border-bottom: 1px solid #233554;
-            padding-bottom: 0.25rem;
-        }
-
-        .rich-text h3 {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #64FFDA;
-            margin-top: 0.75rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .rich-text p {
-            margin-bottom: 0.75rem;
-        }
-
-        .rich-text ul {
-            list-style-type: disc;
-            padding-left: 1.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .rich-text li {
-            margin-bottom: 0.25rem;
-        }
-
-        .rich-text a {
-            color: #64FFDA;
-            text-decoration: underline;
-        }
+        .rich-text h2 { font-size: 1.5rem; font-weight: bold; color: #FDCB6E; margin-top: 1rem; margin-bottom: 0.5rem; border-bottom: 1px solid #233554; padding-bottom: 0.25rem; }
+        .rich-text h3 { font-size: 1.2rem; font-weight: bold; color: #64FFDA; margin-top: 0.75rem; margin-bottom: 0.5rem; }
+        .rich-text p { margin-bottom: 0.75rem; }
+        .rich-text ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+        .rich-text li { margin-bottom: 0.25rem; }
+        .rich-text a { color: #64FFDA; text-decoration: underline; }
     </style>
 </head>
 
 <body class="h-full flex flex-col overflow-hidden bg-brand-dark">
 
     <!-- Header -->
-    <header
-        class="bg-brand-card border-b border-gray-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+    <header class="bg-brand-card border-b border-gray-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
         <div class="flex items-center space-x-3">
-            <div
-                class="w-10 h-10 rounded-xl bg-brand-teal/10 border border-brand-teal/30 flex items-center justify-center text-brand-teal text-xl shadow-lg">
+            <div class="w-10 h-10 rounded-xl bg-brand-teal/10 border border-brand-teal/30 flex items-center justify-center text-brand-teal text-xl shadow-lg">
                 <i class="fa-solid me-0.5 fa-language"></i>
             </div>
             <div>
                 <h1 class="text-base sm:text-lg font-bold text-white tracking-wide flex items-center gap-2">
                     Diversidad Lingüística de México
-                    <span
-                        class="text-xs bg-brand-teal/20 text-brand-teal border border-brand-teal/30 px-2 py-0.5 rounded-full font-normal">68
-                        Lenguas Originarias</span>
+                    <span class="text-xs bg-brand-teal/20 text-brand-teal border border-brand-teal/30 px-2 py-0.5 rounded-full font-normal">68 Lenguas Originarias</span>
                 </h1>
             </div>
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
-            <a href="gestion-lenguas.html"
-                class="px-3 py-1.5 rounded-lg bg-gray-500/10 hover:bg-gray-500/20 border border-gray-500/30 text-gray-300 text-xs font-semibold flex items-center gap-2 transition">
+            <a href="gestion-lenguas.html" class="px-3 py-1.5 rounded-lg bg-gray-500/10 hover:bg-gray-500/20 border border-gray-500/30 text-gray-300 text-xs font-semibold flex items-center gap-2 transition">
                 <i class="fa-solid fa-database"></i><span>Panel de Datos</span>
             </a>
-            <button onclick="openCaseStudiesModal()"
-                class="px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-2 transition">
+            <button onclick="openCaseStudiesModal()" class="px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-2 transition">
                 <i class="fa-solid fa-star"></i><span>Estudios de Caso</span>
             </button>
-            <button onclick="openReflectionModal()"
-                class="px-3 py-1.5 rounded-lg bg-brand-teal/10 hover:bg-brand-teal/20 border border-brand-teal/30 text-brand-teal text-xs font-semibold flex items-center gap-2 transition">
+            <button onclick="openReflectionModal()" class="px-3 py-1.5 rounded-lg bg-brand-teal/10 hover:bg-brand-teal/20 border border-brand-teal/30 text-brand-teal text-xs font-semibold flex items-center gap-2 transition">
                 <i class="fa-solid fa-graduation-cap"></i><span>Reflexión Pedagógica</span>
             </button>
         </div>
@@ -163,40 +84,18 @@
     <!-- Main Container -->
     <div class="flex-1 flex flex-col md:flex-row relative overflow-hidden">
         <!-- Sidebar -->
-        <aside
-            class="w-full md:w-80 lg:w-96 bg-brand-card/95 backdrop-blur border-r border-gray-800 flex flex-col z-10 shrink-0 h-48 md:h-auto overflow-y-auto">
+        <aside class="w-full md:w-80 lg:w-96 bg-brand-card/95 backdrop-blur border-r border-gray-800 flex flex-col z-10 shrink-0 h-48 md:h-auto overflow-y-auto">
             <div class="p-3 border-b border-gray-800 space-y-2">
                 <div class="relative">
-                    <i
-                        class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                    <input type="text" id="searchInput" placeholder="Buscar lengua o variante..."
-                        class="w-full bg-brand-dark border border-gray-700 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-teal transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar lengua o variante..." class="w-full bg-brand-dark border border-gray-700 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-teal transition">
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 pt-1">
-                    <button onclick="filterRegion('all')"
-                        class="region-filter-btn active-filter px-2 py-1 rounded bg-gray-800 text-gray-300 hover:text-white text-[11px] font-medium flex items-center justify-between border border-transparent"
-                        data-region="all"><span>Todas</span><span id="countAll"
-                            class="text-[10px] opacity-70">0</span></button>
-                    <button onclick="filterRegion('Norte')"
-                        class="region-filter-btn px-2 py-1 rounded bg-red-950/40 text-red-300 hover:bg-red-900/50 text-[11px] font-medium flex items-center justify-between border border-red-800/40"
-                        data-region="Norte"><span class="flex items-center gap-1.5"><span
-                                class="w-2 h-2 rounded-full bg-region-norte"></span>Norte</span><span id="countNorte"
-                            class="text-[10px] opacity-70">0</span></button>
-                    <button onclick="filterRegion('Centro')"
-                        class="region-filter-btn px-2 py-1 rounded bg-blue-950/40 text-blue-300 hover:bg-blue-900/50 text-[11px] font-medium flex items-center justify-between border border-blue-800/40"
-                        data-region="Centro"><span class="flex items-center gap-1.5"><span
-                                class="w-2 h-2 rounded-full bg-region-centro"></span>Centro</span><span id="countCentro"
-                            class="text-[10px] opacity-70">0</span></button>
-                    <button onclick="filterRegion('Pacífico')"
-                        class="region-filter-btn px-2 py-1 rounded bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 text-[11px] font-medium flex items-center justify-between border border-emerald-800/40"
-                        data-region="Pacífico"><span class="flex items-center gap-1.5"><span
-                                class="w-2 h-2 rounded-full bg-region-pacifico"></span>Pacífico</span><span
-                            id="countPacifico" class="text-[10px] opacity-70">0</span></button>
-                    <button onclick="filterRegion('Sureste')"
-                        class="region-filter-btn px-2 py-1 rounded bg-amber-950/40 text-amber-300 hover:bg-amber-900/50 text-[11px] font-medium flex items-center justify-between border border-amber-800/40 col-span-2"
-                        data-region="Sureste"><span class="flex items-center gap-1.5"><span
-                                class="w-2 h-2 rounded-full bg-region-sureste"></span>Sureste y Golfo</span><span
-                            id="countSureste" class="text-[10px] opacity-70">0</span></button>
+                    <button onclick="filterRegion('all')" class="region-filter-btn active-filter px-2 py-1 rounded bg-gray-800 text-gray-300 hover:text-white text-[11px] font-medium flex items-center justify-between border border-transparent" data-region="all"><span>Todas</span><span id="countAll" class="text-[10px] opacity-70">0</span></button>
+                    <button onclick="filterRegion('Norte')" class="region-filter-btn px-2 py-1 rounded bg-red-950/40 text-red-300 hover:bg-red-900/50 text-[11px] font-medium flex items-center justify-between border border-red-800/40" data-region="Norte"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-region-norte"></span>Norte</span><span id="countNorte" class="text-[10px] opacity-70">0</span></button>
+                    <button onclick="filterRegion('Centro')" class="region-filter-btn px-2 py-1 rounded bg-blue-950/40 text-blue-300 hover:bg-blue-900/50 text-[11px] font-medium flex items-center justify-between border border-blue-800/40" data-region="Centro"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-region-centro"></span>Centro</span><span id="countCentro" class="text-[10px] opacity-70">0</span></button>
+                    <button onclick="filterRegion('Pacífico')" class="region-filter-btn px-2 py-1 rounded bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 text-[11px] font-medium flex items-center justify-between border border-emerald-800/40" data-region="Pacífico"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-region-pacifico"></span>Pacífico</span><span id="countPacifico" class="text-[10px] opacity-70">0</span></button>
+                    <button onclick="filterRegion('Sureste')" class="region-filter-btn px-2 py-1 rounded bg-amber-950/40 text-amber-300 hover:bg-amber-900/50 text-[11px] font-medium flex items-center justify-between border border-amber-800/40 col-span-2" data-region="Sureste"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-region-sureste"></span>Sureste y Golfo</span><span id="countSureste" class="text-[10px] opacity-70">0</span></button>
                 </div>
             </div>
             <div class="flex-1 overflow-y-auto p-2 space-y-1" id="languageList"></div>
@@ -209,64 +108,126 @@
     </div>
 
     <!-- MODAL Case Studies -->
-    <div id="modalCaseStudies"
-        class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div
-            class="bg-brand-card border border-amber-500/30 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div
-                class="p-4 bg-gradient-to-r from-amber-950/40 to-brand-card border-b border-gray-800 flex justify-between items-center">
+    <div id="modalCaseStudies" class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-brand-card border border-amber-500/30 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 bg-gradient-to-r from-amber-950/40 to-brand-card border-b border-gray-800 flex justify-between items-center">
                 <div class="flex items-center gap-3">
-                    <div
-                        class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400"><i class="fa-solid fa-layer-group"></i></div>
                     <h2 class="text-base font-bold text-white">Estudios de Caso</h2>
                 </div>
-                <button onclick="closeCaseStudiesModal()"
-                    class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i
-                        class="fa-solid fa-xmark"></i></button>
+                <button onclick="closeCaseStudiesModal()" class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <!-- Se añade la clase rich-text -->
-            <div id="contentCaseStudies"
-                class="rich-text p-4 sm:p-6 overflow-y-auto space-y-6 flex-1 text-xs sm:text-sm text-gray-300"></div>
+            <div id="contentCaseStudies" class="rich-text p-4 sm:p-6 overflow-y-auto space-y-6 flex-1 text-xs sm:text-sm text-gray-300"></div>
         </div>
     </div>
 
     <!-- MODAL Reflection -->
-    <div id="modalReflection"
-        class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div
-            class="bg-brand-card border border-brand-teal/30 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div
-                class="p-4 bg-gradient-to-r from-brand-dark to-brand-card border-b border-gray-800 flex justify-between items-center">
+    <div id="modalReflection" class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-brand-card border border-brand-teal/30 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 bg-gradient-to-r from-brand-dark to-brand-card border-b border-gray-800 flex justify-between items-center">
                 <div class="flex items-center gap-3">
-                    <div
-                        class="w-9 h-9 rounded-xl bg-brand-teal/20 border border-brand-teal/40 flex items-center justify-center text-brand-teal">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-brand-teal/20 border border-brand-teal/40 flex items-center justify-center text-brand-teal"><i class="fa-solid fa-graduation-cap"></i></div>
                     <h2 class="text-base font-bold text-white">Reflexión Pedagógica</h2>
                 </div>
-                <button onclick="closeReflectionModal()"
-                    class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i
-                        class="fa-solid fa-xmark"></i></button>
+                <button onclick="closeReflectionModal()" class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <!-- Se añade la clase rich-text -->
-            <div id="contentReflection"
-                class="rich-text p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-gray-300 leading-relaxed">
-            </div>
+            <div id="contentReflection" class="rich-text p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-gray-300 leading-relaxed"></div>
         </div>
     </div>
 
     <script>
-        let languagesData = JSON.parse(localStorage.getItem('lenguasData')) || [];
-        let textsData = JSON.parse(localStorage.getItem('textosData')) || { caseStudies: "", reflection: "" };
+        // ============================================================
+        // DATOS INCRUSTADOS (Cargados desde el JSON)
+        // ============================================================
+        const datosIniciales = {
+            "_texts": {
+                "caseStudies": "\n            <h2>Estudio de caso Náhuatl</h2>\n            <h3>1. Náhuatl de la Sierra, noreste de Puebla</h3>\n            <p></p><ul><li><strong>Familia lingüística:</strong> Yuto-nahua.</li><li><strong>Agrupación lingüística:</strong> Náhuatl.</li><li><strong>Variante lingüística:</strong> Náhuatl de la Sierra, noreste de Puebla.</li><li><strong>Autodenominación:</strong> Mexicano tlajtol o nauta.</li><li><strong>Ubicación:</strong> Sierra Norte de Puebla, principalmente municipios como Cuetzalan del Progreso, Huitzilán de Serdán, Hueyapan, Atempan y Chignautla.</li><li><strong>Características:</strong> Es una variante que conserva expresiones y vocabulario propios de las comunidades nahuas de la Sierra Norte. Su pronunciación y algunas palabras pueden diferir de las utilizadas en otras regiones nahuas.</li></ul>\n            \n            \n            \n            \n            <p></p>\n            <p>https://youtu.be/VzHLiKoGHWk?si=ppnyz9f_jgR3mLWu</p>\n\n            <h3>2. Náhuatl de la Huasteca veracruzana</h3>\n            <p></p><ul><li><strong>Familia lingüística:</strong> Yuto-nahua.</li><li><strong>Agrupación lingüística:</strong> Náhuatl.</li><li><strong>Variante lingüística:</strong> Náhuatl de la Huasteca veracruzana.</li><li><strong>Autodenominación:</strong> Mexicano de la Huasteca veracruzana, náhuatl de la Huasteca veracruzana o mexcatl.</li><li><strong>Ubicación:</strong> Región Huasteca del norte de Veracruz, en comunidades de municipios como Chicontepec, Ixhuatlán de Madero, Benito Juárez y Zontecomatlán, entre otros.</li><li><strong>Características:</strong> Conserva expresiones propias de la región Huasteca. Su pronunciación y vocabulario tienen particularidades que la distinguen de otras variantes del náhuatl.</li></ul>\n            \n            \n            \n            \n            <p></p>\n            <p>https://youtu.be/q-3uz5yxe0Q?si=oz3G5WeJ0kpi09C9</p>\n\n            <h3>3. Mexicano de Guerrero</h3>\n            <p></p><ul><li><strong>Familia lingüística:</strong> Yuto-nahua.</li><li><strong>Agrupación lingüística:</strong> Náhuatl.</li><li><strong>Variante lingüística:</strong> Mexicano de Guerrero.</li><li><strong>Autodenominación:</strong> Mexicano.</li><li><strong>Ubicación:</strong> Guerrero, principalmente en las regiones Norte-Centro, Montaña y la cuenca del río Balsas. Se encuentra en municipios como Copanatoyac, Chilapa de Álvarez, Olinalá, Atlixtac y Tlapa de Comonfort.</li><li><strong>Características:</strong> Presenta formas particulares de pronunciación y vocabulario que reflejan la historia y la identidad de las comunidades nahuas guerrerenses. Es una variante vinculada con las tradiciones y la vida comunitaria de la región.</li></ul>\n            \n            \n            \n            \n            <p></p>\n            <p>https://youtu.be/TF0WMP9aI5o?si=oqZz9ZVyxLHOjzJ5</p><p><br></p><h2>Comparativa con otra lengua</h2><h3>Totonaco</h3><div><br></div><ul style=\"margin-top:0cm\" type=\"disc\">\n <li class=\"MsoNormal\" style=\"color:white;mso-themecolor:background1;mso-list:\n     l0 level1 lfo1;tab-stops:list 36.0pt\"><b>Familia lingüística:</b>\n     Totonaco-tepehua.<o:p></o:p></li>\n <li class=\"MsoNormal\" style=\"color:white;mso-themecolor:background1;mso-list:\n     l0 level1 lfo1;tab-stops:list 36.0pt\"><b>Agrupación lingüística:</b>\n     Totonaco.<o:p></o:p></li>\n <li class=\"MsoNormal\" style=\"color:white;mso-themecolor:background1;mso-list:\n     l0 level1 lfo1;tab-stops:list 36.0pt\"><b>Variante lingüística:</b>\n     Totonaco de la costa.<o:p></o:p></li>\n <li class=\"MsoNormal\" style=\"color:white;mso-themecolor:background1;mso-list:\n     l0 level1 lfo1;tab-stops:list 36.0pt\"><b>Autodenominación:</b> Lichiwin\n     tutunaku.<o:p></o:p></li>\n <li class=\"MsoNormal\" style=\"color:white;mso-themecolor:background1;mso-list:\n     l0 level1 lfo1;tab-stops:list 36.0pt\"><b>Ubicación:</b> Zona costera del\n     norte de Veracruz, principalmente en la región de Papantla y municipios\n     cercanos.<o:p></o:p></li>\n <li class=\"MsoNormal\" style=\"color:white;mso-themecolor:background1;mso-list:\n     l0 level1 lfo1;tab-stops:list 36.0pt\"><b>Características:</b> Es una\n     variante de la lengua totonaca que posee vocabulario, pronunciación y\n     expresiones propias de las comunidades de la costa. Los hablantes llaman a\n     su lengua tutunaku.</li>\n</ul><div><p>https://youtu.be/DIult0dJjM8?si=KTdD-NX11MQQnSx4</p></div>\n        ",
+                "reflection": "<span id=\"docs-internal-guid-b33e61d7-7fff-0779-066f-36e10abe7a5b\"><p dir=\"ltr\" style=\"line-height:1.38;margin-top:12pt;margin-bottom:12pt;\"><span style=\"font-size: 12pt; font-family: Arial, sans-serif; color: rgb(255, 255, 255); background-color: transparent; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;\">Consideramos que reconocer la variante lingüística que habla cada niño y valorar el plurilingüismo fortalece la inclusión de los alumnos migrantes en las escuelas primarias urbanas, porque nos permite comprender que cada uno tiene una lengua, una forma de comunicarse y una identidad cultural que merece respeto. Es importante reconocer que, aunque varias personas hablen una misma lengua, pueden existir diferencias en sus palabras, expresiones y formas de pronunciarla, de acuerdo con la región de la que provienen. Identificar estas particularidades nos ayuda a comprender mejor a los alumnos, evitar prejuicios y discriminación, así como brindarles el apoyo necesario para que puedan participar y aprender sin sentirse excluidos por su lugar de origen o por no hablar español de la misma manera que sus compañeros.</span></p><p dir=\"ltr\" style=\"line-height:1.38;margin-top:12pt;margin-bottom:12pt;\"><span style=\"font-size: 12pt; font-family: Arial, sans-serif; color: rgb(255, 255, 255); background-color: transparent; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;\">Además, reconocer el plurilingüismo nos permite aprovechar la diversidad como una oportunidad de aprendizaje dentro del aula. Esto puede lograrse mediante la incorporación de palabras de diferentes lenguas, el intercambio de cuentos y tradiciones, el uso de materiales bilingües y actividades donde todos los alumnos conozcan y valoren otras culturas. De esta manera, no solo favorecemos la convivencia, sino que también ampliamos los conocimientos de todo el grupo y promovemos el respeto hacia las distintas formas de expresión.</span></p><p dir=\"ltr\" style=\"line-height:1.38;margin-top:12pt;margin-bottom:12pt;\"><span style=\"font-size: 12pt; font-family: Arial, sans-serif; color: rgb(255, 255, 255); background-color: transparent; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;\">Por otra parte, debemos tener presente que las dificultades que un niño pueda presentar al comunicarse en español no significan que tenga menos conocimientos o capacidades que sus compañeros. Los alumnos migrantes llegan con experiencias, aprendizajes y saberes de sus comunidades que también pueden enriquecer el trabajo escolar. Por ello, como futuras docentes, tenemos la responsabilidad de conocer sus contextos, evitar juzgar sus capacidades por su dominio del español y buscar estrategias que les permitan demostrar lo que saben.</span></p><p dir=\"ltr\" style=\"line-height:1.38;margin-top:12pt;margin-bottom:12pt;\"><span style=\"font-size: 12pt; font-family: Arial, sans-serif; color: rgb(255, 255, 255); background-color: transparent; font-variant: normal; vertical-align: baseline; white-space: pre-wrap;\">Finalmente, debemos comprender que incluir no significa que los niños abandonen su lengua materna para adaptarse a la escuela, sino que la escuela reconozca y valore su identidad, respete sus particularidades lingüísticas y les brinde las condiciones necesarias para aprender y sentirse parte del grupo. Así, podemos contribuir a construir espacios educativos donde la diversidad lingüística no sea vista como una dificultad, sino como una riqueza que nos permite aprender unos de otros.</span></p></span>"
+            },
+            "lenguas": [
+                { "id": 1, "name": "Akateko", "region": "Sureste", "family": "Maya", "group": "Akateko", "variant": "Akateko", "state": "Chiapas", "coords": [15.96389, -91.965], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/1.mp4", "mediaType": "mp4", "desc": "Lengua mayense del grupo Q'anjob'al." },
+                { "id": 2, "name": "Amuzgo", "region": "Pacífico", "family": "Oto-mangue", "group": "Amuzgo", "variant": "Variantes del amuzgo (Guerrero y Oaxaca)", "state": "Guerrero / Oaxaca", "coords": [16.7914, -98.2419], "audioUrl": "https://youtu.be/BZO-CfhELvQ", "mediaUrl": "", "mediaType": "youtube", "desc": "Conocidos por el arte tradicional del telar de cintura en Xochistlahuaca." },
+                { "id": 3, "name": "Awakateko", "region": "Sureste", "family": "Maya", "group": "Awakateko", "variant": "Awakateko", "state": "Campeche", "coords": [19.15361, -90.50556], "audioUrl": "https://www.youtube.com/watch?v=-EWQMgyOQRU", "mediaUrl": "", "mediaType": "youtube", "desc": "Lengua mayense del grupo Q'anjob'al." },
+                { "id": 4, "name": "Ayapaneco", "region": "Sureste", "family": "Mixe-zoque", "group": "Ayapaneco", "variant": "Ayapaneco", "state": "Tabasco", "coords": [18.2242, -93.1117], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/4.mp4", "mediaType": "mp4", "desc": "En altísimo riesgo de desaparición." },
+                { "id": 5, "name": "Cora", "region": "Pacífico", "family": "Yuto-nahua", "group": "Cora", "variant": "Variantes del cora", "state": "Nayarit", "coords": [22.2514, -104.5181], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/5.mp4", "mediaType": "mp4", "desc": "Habitada en la Sierra del Gran Nayar." },
+                { "id": 6, "name": "Cucapá", "region": "Norte", "family": "Cochimí-yumana", "group": "Cucapá", "variant": "Cucapá", "state": "Baja California", "coords": [32.1197, -115.257], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/6.mp4", "mediaType": "mp4", "desc": "Pueblo de los ríos, asentado en el delta del Río Colorado." },
+                { "id": 7, "name": "Cuicateco", "region": "Pacífico", "family": "Oto-mangue", "group": "Cuicateco", "variant": "Variantes del cuicateco", "state": "Oaxaca", "coords": [17.8028, -96.9594], "audioUrl": "https://www.youtube.com/watch?v=u89FY8siidA", "mediaUrl": "", "mediaType": "youtube", "desc": "Ubicada en la Cañada oaxaqueña." },
+                { "id": 8, "name": "Chatino", "region": "Pacífico", "family": "Oto-mangue", "group": "Chatino", "variant": "Variantes del chatino", "state": "Oaxaca", "coords": [16.10694, -97.14435], "audioUrl": "https://www.youtube.com/watch?v=wMZiQkG0EU0", "mediaUrl": "", "mediaType": "youtube", "desc": "Estrechamente emparentado con las lenguas zapotecas." },
+                { "id": 9, "name": "Chichimeco jonaz", "region": "Centro", "family": "Oto-mangue", "group": "Chichimeco jonaz", "variant": "Chichimeco jonaz", "state": "Guanajuato", "coords": [21.29079, -100.49304], "audioUrl": "https://www.youtube.com/watch?v=9UAERfSqsHU", "mediaUrl": "", "mediaType": "youtube", "desc": "Hablado en Misión de Chichimecas." },
+                { "id": 10, "name": "Chinanteco", "region": "Pacífico", "family": "Oto-mangue", "group": "Chinanteco", "variant": "Variantes del chinanteco", "state": "Oaxaca", "coords": [17.775, -96.3], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/10.mp4", "mediaType": "mp4", "desc": "Famosa por sus complejas estructuras tonales en la Cuenca del Papaloapan." },
+                { "id": 11, "name": "Chocholteco", "region": "Pacífico", "family": "Oto-mangue", "group": "Chocholteco", "variant": "Chocholteco", "state": "Oaxaca", "coords": [17.65, -97.333], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/11.mp4", "mediaType": "mp4", "desc": "Asentada en la Mixteca Alta oaxaqueña." },
+                { "id": 12, "name": "Chontal de Oaxaca", "region": "Pacífico", "family": "Chontal de Oaxaca", "group": "Chontal de Oaxaca", "variant": "Variantes del chontal de Oaxaca", "state": "Oaxaca", "coords": [16.027, -95.667], "audioUrl": "https://www.youtube.com/watch?v=Z8eLl7fzIk4", "mediaUrl": "", "mediaType": "youtube", "desc": "Sin relación con el chontal de Tabasco." },
+                { "id": 13, "name": "Chontal de Tabasco", "region": "Sureste", "family": "Maya", "group": "Chontal de Tabasco", "variant": "Variantes del chontal de Tabasco", "state": "Tabasco", "coords": [18.167, -93.017], "audioUrl": "https://www.youtube.com/watch?v=7M1AZogHrU4", "mediaUrl": "", "mediaType": "youtube", "desc": "Hablada en los municipios costeros y pantanos de Centla y Nacajuca." },
+                { "id": 14, "name": "Chuj", "region": "Sureste", "family": "Maya", "group": "Chuj", "variant": "Chuj", "state": "Chiapas", "coords": [16.105, -91.723], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/14.mp4", "mediaType": "mp4", "desc": "Hablada en el municipio de La Trinitaria, Chiapas." },
+                { "id": 15, "name": "Ch'ol", "region": "Sureste", "family": "Maya", "group": "Ch'ol", "variant": "Variantes del ch'ol", "state": "Chiapas / Tabasco", "coords": [17.3, -92.425], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/15.mp4", "mediaType": "mp4", "desc": "Directamente vinculada con las inscripciones glíficas clásicas de Palenque." },
+                { "id": 16, "name": "Guarijío", "region": "Norte", "family": "Yuto-nahua", "group": "Guarijío", "variant": "Variantes del guarijío", "state": "Chihuahua / Sonora", "coords": [27.05, -108.95], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/16.mp4", "mediaType": "mp4", "desc": "Pueblo íntimamente ligado a la cuenca del Río Mayo." },
+                { "id": 17, "name": "Huasteco", "region": "Sureste", "family": "Maya", "group": "Huasteco", "variant": "Variantes del huasteco (tének)", "state": "San Luis Potosí / Veracruz", "coords": [21.35, -98.233], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/17.mp4", "mediaType": "mp4", "desc": "Isla de la familia Maya en el norte del Golfo de México." },
+                { "id": 18, "name": "Huave", "region": "Pacífico", "family": "Huave", "group": "Huave", "variant": "Variantes del huave (ombeayiüts)", "state": "Oaxaca", "coords": [16.205, -94.991], "audioUrl": "https://www.youtube.com/watch?v=6MZobpv7vqk", "mediaUrl": "", "mediaType": "youtube", "desc": "Lengua aislada hablada en las lagunas del Istmo de Tehuantepec." },
+                { "id": 19, "name": "Huichol (Wixárika)", "region": "Pacífico", "family": "Yuto-nahua", "group": "Huichol", "variant": "Variantes del wixárika", "state": "Jalisco / Nayarit", "coords": [22.13, -104.25], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/19.mp4", "mediaType": "mp4", "desc": "Famosa por su cosmovisión ceremonial y peregrinación a Wirikuta." },
+                { "id": 20, "name": "Ixcateco", "region": "Pacífico", "family": "Oto-mangue", "group": "Ixcateco", "variant": "Ixcateco", "state": "Oaxaca", "coords": [17.85, -97.2], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/20.mp4", "mediaType": "mp4", "desc": "En altísimo riesgo de desaparición, en Santa María Ixcatlán." },
+                { "id": 21, "name": "Ixil", "region": "Sureste", "family": "Maya", "group": "Ixil", "variant": "Variantes del ixil", "state": "Campeche / Quintana Roo", "coords": [19.3564, -90.7186], "audioUrl": "https://www.youtube.com/watch?v=DFIjaYWFl94", "mediaUrl": "", "mediaType": "youtube", "desc": "Presente en asentamientos del sur peninsular." },
+                { "id": 22, "name": "Jakalteko", "region": "Sureste", "family": "Maya", "group": "Jakalteko", "variant": "Jakalteko", "state": "Chiapas / Campeche / Quintana Roo", "coords": [19.4878, -89.9944], "audioUrl": "https://www.youtube.com/watch?v=CTl6qDqY3vc", "mediaUrl": "", "mediaType": "youtube", "desc": "Lengua mayense del grupo Q'anjob'al." },
+                { "id": 23, "name": "Kaqchikel", "region": "Sureste", "family": "Maya", "group": "Kaqchikel", "variant": "Kaqchikel", "state": "Chiapas", "coords": [15.367, -92.183], "audioUrl": "https://www.youtube.com/watch?v=g_eZEIMyKJE", "mediaUrl": "", "mediaType": "youtube", "desc": "Presente en comunidades fronterizas del Soconusco." },
+                { "id": 24, "name": "Kickapoo", "region": "Norte", "family": "Álgica", "group": "Kickapoo", "variant": "Kickapoo", "state": "Coahuila", "coords": [27.02, -101.57], "audioUrl": "https://www.youtube.com/watch?v=J_vdtsWDRmQ", "mediaUrl": "", "mediaType": "youtube", "desc": "Única lengua de la familia Álgica asentada en El Nacimiento, Coahuila." },
+                { "id": 25, "name": "Kiliwa", "region": "Norte", "family": "Cochimí-yumana", "group": "Kiliwa", "variant": "Kiliwa", "state": "Baja California", "coords": [31.05, -115.7], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/25.mp4", "mediaType": "mp4", "desc": "En altísimo riesgo de desaparición. Conserva relatos cosmogónicos de la península." },
+                { "id": 26, "name": "Kumiai", "region": "Norte", "family": "Cochimí-yumana", "group": "Kumiai", "variant": "Kumiai", "state": "Baja California", "coords": [32.1, -116.75], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/26.mp4", "mediaType": "mp4", "desc": "Compartida entre el norte de Baja California y San Diego, EE.UU." },
+                { "id": 27, "name": "Ku'ahl", "region": "Norte", "family": "Cochimí-yumana", "group": "Ku'ahl", "variant": "Ku'ahl", "state": "Baja California", "coords": [31.65, -115.82], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/27.mp4", "mediaType": "mp4", "desc": "Lengua yumana en peligro crítico." },
+                { "id": 28, "name": "K'iche'", "region": "Sureste", "family": "Maya", "group": "K'iche'", "variant": "K'iche'", "state": "Chiapas", "coords": [16.333133, -90.765283], "audioUrl": "https://www.youtube.com/watch?v=p__5lHzJUMU", "mediaUrl": "", "mediaType": "youtube", "desc": "Lengua del libro sagrado Popol Vuh, presente en la frontera sur." },
+                { "id": 29, "name": "Lacandón", "region": "Sureste", "family": "Maya", "group": "Lacandón", "variant": "Lacandón", "state": "Chiapas", "coords": [16.76, -91.125], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/29.mp4", "mediaType": "mp4", "desc": "Habitada por la comunidad hach winik en la Selva Lacandona." },
+                { "id": 30, "name": "Mam", "region": "Sureste", "family": "Maya", "group": "Mam", "variant": "Variantes del mam", "state": "Chiapas", "coords": [15.06, -92.08], "audioUrl": "https://www.youtube.com/shorts/jCAQw0kiD2A", "mediaUrl": "", "mediaType": "youtube", "desc": "Compartida entre la Sierra Madre de Chiapas y Guatemala." },
+                { "id": 31, "name": "Matlatzinca", "region": "Centro", "family": "Oto-mangue", "group": "Matlatzinca", "variant": "Matlatzinca", "state": "Estado de México", "coords": [19.115, -100.045], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/31.mp4", "mediaType": "mp4", "desc": "Asentada principalmente en San Francisco Oxtotilpan." },
+                { "id": 32, "name": "Maya", "region": "Sureste", "family": "Maya", "group": "Maya", "variant": "Maya", "state": "Yucatán / Q. Roo / Campeche", "coords": [20.689, -88.202], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/32.mp4", "mediaType": "mp4", "desc": "Segunda agrupación más hablada del país, con cerca de 800 mil hablantes." },
+                { "id": 33, "name": "Mayo", "region": "Norte", "family": "Yuto-nahua", "group": "Mayo", "variant": "Mayo", "state": "Sonora / Sinaloa", "coords": [27.204, -109.555], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/33.mp4", "mediaType": "mp4", "desc": "Hablada en los valles del Río Mayo y Río Fuerte." },
+                { "id": 34, "name": "Mazahua", "region": "Centro", "family": "Oto-mangue", "group": "Mazahua", "variant": "Variantes del mazahua", "state": "Estado de México / Michoacán", "coords": [19.713, -99.952], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/34.mp4", "mediaType": "mp4", "desc": "Importante presencia en comunidades migrantes en la Zona Metropolitana del Valle de México." },
+                { "id": 35, "name": "Mazateco", "region": "Pacífico", "family": "Oto-mangue", "group": "Mazateco", "variant": "Variantes del mazateco", "state": "Oaxaca / Puebla", "coords": [18.132, -96.84], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/35.mp4", "mediaType": "mp4", "desc": "Reconocida por el uso tradicional del lenguaje silbado en la sierra." },
+                { "id": 36, "name": "Mixe", "region": "Pacífico", "family": "Mixe-zoque", "group": "Mixe", "variant": "Variantes del mixe (ayuuk)", "state": "Oaxaca", "coords": [17.1, -96.067], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/36.mp4", "mediaType": "mp4", "desc": "Pueblo 'nunca conquistado' de la Sierra Norte de Oaxaca." },
+                { "id": 37, "name": "Mixteco", "region": "Pacífico", "family": "Oto-mangue", "group": "Mixteco", "variant": "Variantes del mixteco", "state": "Oaxaca / Guerrero", "coords": [17.267, -97.683], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/37.mp4", "mediaType": "mp4", "desc": "Pueblo de la lluvia, con altísima presencia en rutas migratorias a EE.UU." },
+                { "id": 38, "name": "Náhuatl", "region": "Sureste", "family": "Yuto-nahua", "group": "Náhuatl", "variant": "Variantes del náhuatl (Sierra, Huasteca, Guerrero)", "state": "Hidalgo / Veracruz / Puebla / Guerrero", "coords": [20.967, -98.167], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/38.mp4", "mediaType": "mp4", "desc": "El Náhuatl es la lengua originaria con mayor número de hablantes en México." },
+                { "id": 39, "name": "Oluteco", "region": "Pacífico", "family": "Mixe-zoque", "group": "Oluteco", "variant": "Oluteco de Oluta", "state": "Oaxaca", "coords": [17.929, -94.898], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/39.mp4", "mediaType": "mp4", "desc": "En alto riesgo de desaparición en Oluta, Veracruz." },
+                { "id": 40, "name": "Otomí", "region": "Centro", "family": "Oto-mangue", "group": "Otomí", "variant": "Otomí de Hidalgo", "state": "Hidalgo / Edomex", "coords": [20.484, -99.217], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/40.mp4", "mediaType": "mp4", "desc": "Amplia tradición textil y presencia histórica en el altiplano central." },
+                { "id": 41, "name": "Paipai", "region": "Norte", "family": "Cochimí-yumana", "group": "Paipai", "variant": "Paipai de Santa Catarina", "state": "Baja California", "coords": [31.65, -115.82], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/41.mp4", "mediaType": "mp4", "desc": "Habitada en la comunidad de Santa Catarina, municipio de Ensenada." },
+                { "id": 42, "name": "Pame", "region": "Centro", "family": "Oto-mangue", "group": "Pame", "variant": "Pame del Norte", "state": "San Luis Potosí / Querétaro", "coords": [21.5, -99.5], "audioUrl": "https://youtu.be/ThwIpKNrL2M", "mediaUrl": "", "mediaType": "youtube", "desc": "Ubicada en la Sierra Gorda y la Zona Media potosina." },
+                { "id": 43, "name": "Pápago", "region": "Norte", "family": "Yuto-nahua", "group": "Pápago", "variant": "Tohono O'otham de Quitovac", "state": "Sonora", "coords": [31.85, -112.75], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/43.mp4", "mediaType": "mp4", "desc": "Pueblo transfronterizo del desierto de Sonora." },
+                { "id": 44, "name": "Pima", "region": "Norte", "family": "Yuto-nahua", "group": "Pima", "variant": "Pima bajo de Yécora", "state": "Sonora / Chihuahua", "coords": [28.37, -108.93], "audioUrl": "https://youtu.be/5hk8g-O3ZNc", "mediaUrl": "", "mediaType": "youtube", "desc": "Ubicado en la Sierra Madre Occidental." },
+                { "id": 45, "name": "Popoloca", "region": "Centro", "family": "Oto-mangue", "group": "Popoloca", "variant": "Popoloca de San Marcos Tlacoyalco", "state": "Puebla", "coords": [18.633, -97.6], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/45.mp4", "mediaType": "mp4", "desc": "Hablada en el Valle de Tehuacán, Puebla." },
+                { "id": 46, "name": "Popoluca de la Sierra", "region": "Sureste", "family": "Mixe-zoque", "group": "Popoluca de la Sierra", "variant": "Popoluca de Soteapan", "state": "Veracruz", "coords": [18.233, -94.867], "audioUrl": "https://youtu.be/cnMZcZFYw30", "mediaUrl": "", "mediaType": "youtube", "desc": "Pertenece a la rama zoqueana del sur de Veracruz." },
+                { "id": 47, "name": "Qato'k", "region": "Sureste", "family": "Maya", "group": "Qato'k", "variant": "Qato'k de Motozintla", "state": "Chiapas", "coords": [15.367, -92.25], "audioUrl": "https://youtu.be/vVl_SwFU3RU", "mediaUrl": "", "mediaType": "youtube", "desc": "También conocido como Motozintleco." },
+                { "id": 48, "name": "Q'anjob'al", "region": "Sureste", "family": "Maya", "group": "Q'anjob'al", "variant": "Q'anjob'al de La Trinitaria", "state": "Chiapas", "coords": [16.117, -91.967], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/48.mp4", "mediaType": "mp4", "desc": "Presencia fronteriza derivada de procesos de migración y refugio." },
+                { "id": 49, "name": "Q'eqchi'", "region": "Sureste", "family": "Maya", "group": "Q'eqchi'", "variant": "Q'eqchi' de la zona fronteriza", "state": "Campeche", "coords": [19.5211, -90.1511], "audioUrl": "https://youtu.be/jteH1cI3rYc", "mediaUrl": "", "mediaType": "youtube", "desc": "Asentada en comunidades del sur de Campeche." },
+                { "id": 50, "name": "Sayulteco", "region": "Sureste", "family": "Mixe-zoque", "group": "Sayulteco", "variant": "Sayulteco de Sayula de Alemán", "state": "Veracruz", "coords": [17.881, -94.959], "audioUrl": "https://youtu.be/GCCWJZF1GFE", "mediaUrl": "", "mediaType": "youtube", "desc": "Hablado en Sayula de Alemán, Veracruz." },
+                { "id": 51, "name": "Seri", "region": "Norte", "family": "Seri", "group": "Seri", "variant": "Seri de Punta Chueca", "state": "Sonora", "coords": [29.005, -112.16], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/51.mp4", "mediaType": "mp4", "desc": "Lengua aislada hablada en Punta Chueca y Desemboque." },
+                { "id": 52, "name": "Tarahumara (Rarámuri)", "region": "Norte", "family": "Yuto-nahua", "group": "Tarahumara", "variant": "Tarahumara del oeste", "state": "Chihuahua", "coords": [27.75, -107.633], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/52.mp4", "mediaType": "mp4", "desc": "Habitada en las Barrancas del Cobre de la Sierra Tarahumara." },
+                { "id": 53, "name": "Tarasco (Purépecha)", "region": "Pacífico", "family": "Tarasca", "group": "Tarasco", "variant": "Purépecha de la región de la Meseta", "state": "Michoacán", "coords": [19.65, -102.05], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/53.mp4", "mediaType": "mp4", "desc": "Lengua aislada sin parentesco probado con ninguna otra del mundo." },
+                { "id": 54, "name": "Teko", "region": "Sureste", "family": "Maya", "group": "Teko", "variant": "Teko de Mazapa de Madero", "state": "Chiapas", "coords": [15.367, -92.183], "audioUrl": "https://youtu.be/B7MKLyUQegE", "mediaUrl": "", "mediaType": "youtube", "desc": "Asentada en Amatenango de la Frontera, Chiapas." },
+                { "id": 55, "name": "Tepehua", "region": "Sureste", "family": "Totonaco-tepehua", "group": "Tepehua", "variant": "Tepehua del norte de Veracruz", "state": "Veracruz / Hidalgo", "coords": [20.633, -98.2], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/55.mp4", "mediaType": "mp4", "desc": "Compartida en la región colindante de Hidalgo, Puebla y Veracruz." },
+                { "id": 56, "name": "Tepehuano del norte", "region": "Norte", "family": "Yuto-nahua", "group": "Tepehuano del norte", "variant": "Ódami de Baborigame", "state": "Chihuahua", "coords": [26.5, -106.95], "audioUrl": "https://youtu.be/_zlTHQpnaIQ", "mediaUrl": "", "mediaType": "youtube", "desc": "Autodenominado ódami, en los municipios sureños de Chihuahua." },
+                { "id": 57, "name": "Tepehuano del sur", "region": "Pacífico", "family": "Yuto-nahua", "group": "Tepehuano del sur", "variant": "Tepehuano del sur alto", "state": "Durango / Nayarit", "coords": [22.85, -104.333], "audioUrl": "https://youtu.be/ltaUTTbcBdc", "mediaUrl": "", "mediaType": "youtube", "desc": "Autodenominada o'dam, en el sur de Durango." },
+                { "id": 58, "name": "Texistepequeño", "region": "Sureste", "family": "Mixe-zoque", "group": "Texistepequeño", "variant": "Texistepequeño de Texistepec", "state": "Veracruz", "coords": [17.895, -94.817], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/58.mp4", "mediaType": "mp4", "desc": "Lengua mixezoqueana del sur veracruzano." },
+                { "id": 59, "name": "Tlahuica", "region": "Centro", "family": "Oto-mangue", "group": "Tlahuica", "variant": "Tlahuica de San Juan Atzingo", "state": "Estado de México", "coords": [18.985, -99.405], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/59.mp4", "mediaType": "mp4", "desc": "Hablada en el municipio de Ocuilan." },
+                { "id": 60, "name": "Tlapaneco (Me'phaa)", "region": "Pacífico", "family": "Oto-mangue", "group": "Tlapaneco", "variant": "Me'phaa de la región de Tlapa", "state": "Guerrero", "coords": [17.545, -98.575], "audioUrl": "https://youtu.be/I8Nc5IyOvN4", "mediaUrl": "", "mediaType": "youtube", "desc": "Habitada en la comarca de la Montaña de Guerrero." },
+                { "id": 61, "name": "Tojolabal", "region": "Sureste", "family": "Maya", "group": "Tojolabal", "variant": "Tojol-ab'al de Las Margaritas", "state": "Chiapas", "coords": [16.317, -91.983], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/61.mp4", "mediaType": "mp4", "desc": "Destacada por su filosofía intersubjetiva del 'nosotros'." },
+                { "id": 62, "name": "Totonaco", "region": "Centro", "family": "Totonaco-tepehua", "group": "Totonaco", "variant": "Totonaco de la costa", "state": "Puebla / Veracruz", "coords": [20.447, -97.321], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/62.mp4", "mediaType": "mp4", "desc": "Famosos por la zona arqueológica de El Tajín y la vainilla." },
+                { "id": 63, "name": "Triqui", "region": "Pacífico", "family": "Oto-mangue", "group": "Triqui", "variant": "Triqui de San Andrés Chicahuaxtla", "state": "Oaxaca", "coords": [17.15, -97.917], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/63.mp4", "mediaType": "mp4", "desc": "Reconocida por su complejo sistema tonal y presencia migrante agrícola." },
+                { "id": 64, "name": "Tseltal", "region": "Sureste", "family": "Maya", "group": "Tseltal", "variant": "Tseltal del norte", "state": "Chiapas", "coords": [16.85, -92.417], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/64.mp4", "mediaType": "mp4", "desc": "Amplia comunidad lingüística en la selva y altos chiapanecos." },
+                { "id": 65, "name": "Tsotsil", "region": "Sureste", "family": "Maya", "group": "Tsotsil", "variant": "Tsotsil de los Altos", "state": "Chiapas", "coords": [16.783, -92.683], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/65.mp4", "mediaType": "mp4", "desc": "Hablada en los Altos de Chiapas." },
+                { "id": 66, "name": "Yaqui", "region": "Norte", "family": "Yuto-nahua", "group": "Yaqui", "variant": "Yaqui de Sonora", "state": "Sonora", "coords": [27.65, -110.283], "audioUrl": "", "mediaUrl": "https://pub-81f5081448ac4879b7a4612dea394a92.r2.dev/66.mp4", "mediaType": "mp4", "desc": "Conocida por su tradicional Danza del Venado y fuerte autonomía." },
+                { "id": 67, "name": "Zapoteco", "region": "Pacífico", "family": "Oto-mangue", "group": "Zapoteco", "variant": "Zapoteco del Istmo", "state": "Oaxaca", "coords": [16.433, -95.02], "audioUrl": "https://youtu.be/p1bxOv8X9w4", "mediaUrl": "", "mediaType": "youtube", "desc": "Lengua tonal de gran prestancia cultural urbana." },
+                { "id": 68, "name": "Zoque", "region": "Sureste", "family": "Mixe-zoque", "group": "Zoque", "variant": "Zoque de Copainalá", "state": "Chiapas", "coords": [17.083, -93.217], "audioUrl": "https://youtu.be/weXflTJywi8", "mediaUrl": "", "mediaType": "youtube", "desc": "Descendientes directos de la antigua cultura olmeca." }
+            ]
+        };
+
+        // Lógica de carga: Prioriza localStorage, si no hay, usa los datos incrustados
+        let storedLenguas = localStorage.getItem('lenguasData');
+        let storedTexts = localStorage.getItem('textosData');
+
+        let languagesData = storedLenguas ? JSON.parse(storedLenguas) : datosIniciales.lenguas;
+        let textsData = storedTexts ? JSON.parse(storedTexts) : datosIniciales._texts;
 
         let map;
         let markersLayerGroup;
         let activeRegion = 'all';
         const markersMap = new Map();
         const regionColors = { 'Norte': '#ef4444', 'Centro': '#3b82f6', 'Pacífico': '#10b981', 'Sureste': '#f59e0b' };
-        let currentActiveId = null; // Para saber qué marcador volver a la normalidad
 
         window.addEventListener('DOMContentLoaded', () => {
             initMap();
@@ -291,21 +252,13 @@
 
             data.forEach(item => {
                 const color = regionColors[item.region] || '#3b82f6';
-
-                // Función auxiliar para crear el icono (normal vs seleccionado)
-                const createIcon = (isActive) => L.divIcon({
+                const customIcon = L.divIcon({
                     className: 'custom-leaflet-marker',
-                    html: `<div class="rounded-full border-2 border-white shadow-lg flex items-center justify-center transition-all duration-300" 
-                                style="background-color: ${isActive ? '#8b5cf6' : color}; 
-                                       width: ${isActive ? '24px' : '16px'}; 
-                                       height: ${isActive ? '24px' : '16px'};
-                                       box-shadow: ${isActive ? '0 0 15px #8b5cf6' : '0 4px 6px rgba(0,0,0,0.3)'};">
-                           </div>`,
-                    iconSize: isActive ? [24, 24] : [16, 16],
-                    iconAnchor: isActive ? [12, 12] : [8, 8]
+                    html: `<div class="w-4 h-4 rounded-full border-2 border-white shadow-lg" style="background-color: ${color}"></div>`,
+                    iconSize: [20, 20], iconAnchor: [10, 10]
                 });
 
-                const marker = L.marker(item.coords, { icon: createIcon(false) });
+                const marker = L.marker(item.coords, { icon: customIcon });
 
                 const popupHTML = `
                     <div class="p-1 space-y-1.5 max-w-full text-xs">
@@ -322,25 +275,11 @@
                     </div>
                 `;
 
-                marker.bindPopup(popupHTML, {
-                    autoPan: true,
+                marker.bindPopup(popupHTML, { 
+                    autoPan: true, 
                     autoPanPaddingTopLeft: [20, 120],
                     autoPanPaddingBottomRight: [20, 120],
-                    keepInView: true
-                });
-
-                // Al abrir, resaltamos el icono
-                marker.on('popupopen', () => {
-                    if (currentActiveId && markersMap.has(currentActiveId)) {
-                        markersMap.get(currentActiveId).setIcon(createIcon(false));
-                    }
-                    marker.setIcon(createIcon(true));
-                    currentActiveId = item.id;
-                });
-
-                // Al cerrar, el icono SE QUEDA resaltado (grande y dorado) para ubicarnos
-                marker.on('popupclose', () => {
-                    // No hacemos nada, dejamos que se quede el icono grande
+                    keepInView: true 
                 });
 
                 marker.addTo(markersLayerGroup);
@@ -374,25 +313,22 @@
             return match ? match[1] : null;
         }
 
-        // ============================================
-        // MODALES: VACIAR HTML PARA DETENER VIDEOS
-        // ============================================
         function openCaseStudiesModal() {
             document.getElementById('contentCaseStudies').innerHTML = formatText(textsData.caseStudies);
             document.getElementById('modalCaseStudies').classList.remove('hidden');
         }
-        function closeCaseStudiesModal() {
+        function closeCaseStudiesModal() { 
             document.getElementById('modalCaseStudies').classList.add('hidden');
-            document.getElementById('contentCaseStudies').innerHTML = ''; // Detiene el video
+            document.getElementById('contentCaseStudies').innerHTML = ''; 
         }
 
         function openReflectionModal() {
             document.getElementById('contentReflection').innerHTML = formatText(textsData.reflection);
             document.getElementById('modalReflection').classList.remove('hidden');
         }
-        function closeReflectionModal() {
+        function closeReflectionModal() { 
             document.getElementById('modalReflection').classList.add('hidden');
-            document.getElementById('contentReflection').innerHTML = ''; // Detiene el video
+            document.getElementById('contentReflection').innerHTML = ''; 
         }
 
         function renderSidebarList(data) {
@@ -455,13 +391,7 @@
             map.flyTo([23.6345, -102.5528], 5, { duration: 1 });
             filterRegion('all');
             document.getElementById('searchInput').value = '';
-            if (currentActiveId && markersMap.has(currentActiveId)) {
-                // Volver al color original (esto requiere recrear el icono, pero para simplificar, recargamos los marcadores)
-                renderMapMarkers(languagesData);
-                currentActiveId = null;
-            }
         }
     </script>
 </body>
-
 </html>
