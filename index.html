@@ -23,59 +23,159 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0A192F; color: #E6F1FF; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0A192F; }
-        ::-webkit-scrollbar-thumb { background: #233554; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #64FFDA; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0A192F;
+            color: #E6F1FF;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0A192F;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #233554;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64FFDA;
+        }
 
         .leaflet-popup-content-wrapper {
-            background: #112240 !important; color: #E6F1FF !important; border: 1px solid #233554;
-            border-radius: 12px !important; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5) !important; padding: 0;
+            background: #112240 !important;
+            color: #E6F1FF !important;
+            border: 1px solid #233554;
+            border-radius: 12px !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+            padding: 0;
             width: 340px !important;
         }
-        .leaflet-popup-content { margin: 12px !important; width: auto !important; }
-        .leaflet-popup-tip { background: #112240 !important; border: 1px solid #233554; }
-        .leaflet-container a.leaflet-popup-close-button { color: #8892B0 !important; padding: 8px 8px 0 0 !important; }
-        .leaflet-container a.leaflet-popup-close-button:hover { color: #64FFDA !important; }
-        .leaflet-container { background: #0d1b2a !important; }
 
-        .rich-text h2 { font-size: 1.5rem; font-weight: bold; color: #FDCB6E; margin-top: 1rem; margin-bottom: 0.5rem; border-bottom: 1px solid #233554; padding-bottom: 0.25rem; }
-        .rich-text h3 { font-size: 1.2rem; font-weight: bold; color: #64FFDA; margin-top: 0.75rem; margin-bottom: 0.5rem; }
-        .rich-text p { margin-bottom: 0.75rem; }
-        .rich-text ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
-        .rich-text li { margin-bottom: 0.25rem; }
-        .rich-text a { color: #64FFDA; text-decoration: underline; }
+        .leaflet-popup-content {
+            margin: 12px !important;
+            width: auto !important;
+        }
+
+        .leaflet-popup-tip {
+            background: #112240 !important;
+            border: 1px solid #233554;
+        }
+
+        .leaflet-container a.leaflet-popup-close-button {
+            color: #8892B0 !important;
+            padding: 8px 8px 0 0 !important;
+        }
+
+        .leaflet-container a.leaflet-popup-close-button:hover {
+            color: #64FFDA !important;
+        }
+
+        .leaflet-container {
+            background: #0d1b2a !important;
+        }
+
+        .rich-text h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FDCB6E;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #233554;
+            padding-bottom: 0.25rem;
+        }
+
+        .rich-text h3 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #64FFDA;
+            margin-top: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rich-text p {
+            margin-bottom: 0.75rem;
+        }
+
+        .rich-text ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .rich-text li {
+            margin-bottom: 0.25rem;
+        }
+
+        .rich-text a {
+            color: #64FFDA;
+            text-decoration: underline;
+        }
+
+        /* Estilos para el modal de login (añadidos, no afectan al resto) */
+        .login-shake {
+            animation: loginShake 0.4s ease-in-out;
+        }
+
+        @keyframes loginShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-8px);
+            }
+
+            75% {
+                transform: translateX(8px);
+            }
+        }
     </style>
 </head>
 
 <body class="h-full flex flex-col overflow-hidden bg-brand-dark">
 
     <!-- Header -->
-    <header class="bg-brand-card border-b border-gray-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+    <header
+        class="bg-brand-card border-b border-gray-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
         <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-brand-teal/10 border border-brand-teal/30 flex items-center justify-center text-brand-teal text-xl shadow-lg">
+            <div
+                class="w-10 h-10 rounded-xl bg-brand-teal/10 border border-brand-teal/30 flex items-center justify-center text-brand-teal text-xl shadow-lg">
                 <i class="fa-solid me-0.5 fa-language"></i>
             </div>
             <div>
                 <h1 class="text-base sm:text-lg font-bold text-white tracking-wide flex items-center gap-2">
                     Diversidad Lingüística de México
-                    <span class="text-xs bg-brand-teal/20 text-brand-teal border border-brand-teal/30 px-2 py-0.5 rounded-full font-normal">68 Lenguas Originarias</span>
+                    <span
+                        class="text-xs bg-brand-teal/20 text-brand-teal border border-brand-teal/30 px-2 py-0.5 rounded-full font-normal">68
+                        Lenguas Originarias</span>
                 </h1>
             </div>
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
-            <a href="gestion-lenguas.html" class="px-3 py-1.5 rounded-lg bg-gray-500/10 hover:bg-gray-500/20 border border-gray-500/30 text-gray-300 text-xs font-semibold flex items-center gap-2 transition">
+            <!-- Botón Panel de Datos: ahora abre el modal de login -->
+            <button onclick="requestPanelAccess()"
+                class="px-3 py-1.5 rounded-lg bg-gray-500/10 hover:bg-gray-500/20 border border-gray-500/30 text-gray-300 text-xs font-semibold flex items-center gap-2 transition">
                 <i class="fa-solid fa-database"></i><span>Panel de Datos</span>
-            </a>
-            <button onclick="openCaseStudiesModal()" class="px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-2 transition">
+            </button>
+            <button onclick="openCaseStudiesModal()"
+                class="px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-2 transition">
                 <i class="fa-solid fa-star"></i><span>Estudios de Caso</span>
             </button>
-            <button onclick="openReflectionModal()" class="px-3 py-1.5 rounded-lg bg-brand-teal/10 hover:bg-brand-teal/20 border border-brand-teal/30 text-brand-teal text-xs font-semibold flex items-center gap-2 transition">
+            <button onclick="openReflectionModal()"
+                class="px-3 py-1.5 rounded-lg bg-brand-teal/10 hover:bg-brand-teal/20 border border-brand-teal/30 text-brand-teal text-xs font-semibold flex items-center gap-2 transition">
                 <i class="fa-solid fa-graduation-cap"></i><span>Reflexión Pedagógica</span>
             </button>
         </div>
@@ -84,18 +184,40 @@
     <!-- Main Container -->
     <div class="flex-1 flex flex-col md:flex-row relative overflow-hidden">
         <!-- Sidebar -->
-        <aside class="w-full md:w-80 lg:w-96 bg-brand-card/95 backdrop-blur border-r border-gray-800 flex flex-col z-10 shrink-0 h-48 md:h-auto overflow-y-auto">
+        <aside
+            class="w-full md:w-80 lg:w-96 bg-brand-card/95 backdrop-blur border-r border-gray-800 flex flex-col z-10 shrink-0 h-48 md:h-auto overflow-y-auto">
             <div class="p-3 border-b border-gray-800 space-y-2">
                 <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                    <input type="text" id="searchInput" placeholder="Buscar lengua o variante..." class="w-full bg-brand-dark border border-gray-700 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-teal transition">
+                    <i
+                        class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar lengua o variante..."
+                        class="w-full bg-brand-dark border border-gray-700 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-teal transition">
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 pt-1">
-                    <button onclick="filterRegion('all')" class="region-filter-btn active-filter px-2 py-1 rounded bg-gray-800 text-gray-300 hover:text-white text-[11px] font-medium flex items-center justify-between border border-transparent" data-region="all"><span>Todas</span><span id="countAll" class="text-[10px] opacity-70">0</span></button>
-                    <button onclick="filterRegion('Norte')" class="region-filter-btn px-2 py-1 rounded bg-red-950/40 text-red-300 hover:bg-red-900/50 text-[11px] font-medium flex items-center justify-between border border-red-800/40" data-region="Norte"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-region-norte"></span>Norte</span><span id="countNorte" class="text-[10px] opacity-70">0</span></button>
-                    <button onclick="filterRegion('Centro')" class="region-filter-btn px-2 py-1 rounded bg-blue-950/40 text-blue-300 hover:bg-blue-900/50 text-[11px] font-medium flex items-center justify-between border border-blue-800/40" data-region="Centro"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-region-centro"></span>Centro</span><span id="countCentro" class="text-[10px] opacity-70">0</span></button>
-                    <button onclick="filterRegion('Pacífico')" class="region-filter-btn px-2 py-1 rounded bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 text-[11px] font-medium flex items-center justify-between border border-emerald-800/40" data-region="Pacífico"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-region-pacifico"></span>Pacífico</span><span id="countPacifico" class="text-[10px] opacity-70">0</span></button>
-                    <button onclick="filterRegion('Sureste')" class="region-filter-btn px-2 py-1 rounded bg-amber-950/40 text-amber-300 hover:bg-amber-900/50 text-[11px] font-medium flex items-center justify-between border border-amber-800/40 col-span-2" data-region="Sureste"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-region-sureste"></span>Sureste y Golfo</span><span id="countSureste" class="text-[10px] opacity-70">0</span></button>
+                    <button onclick="filterRegion('all')"
+                        class="region-filter-btn active-filter px-2 py-1 rounded bg-gray-800 text-gray-300 hover:text-white text-[11px] font-medium flex items-center justify-between border border-transparent"
+                        data-region="all"><span>Todas</span><span id="countAll"
+                            class="text-[10px] opacity-70">0</span></button>
+                    <button onclick="filterRegion('Norte')"
+                        class="region-filter-btn px-2 py-1 rounded bg-red-950/40 text-red-300 hover:bg-red-900/50 text-[11px] font-medium flex items-center justify-between border border-red-800/40"
+                        data-region="Norte"><span class="flex items-center gap-1.5"><span
+                                class="w-2 h-2 rounded-full bg-region-norte"></span>Norte</span><span id="countNorte"
+                            class="text-[10px] opacity-70">0</span></button>
+                    <button onclick="filterRegion('Centro')"
+                        class="region-filter-btn px-2 py-1 rounded bg-blue-950/40 text-blue-300 hover:bg-blue-900/50 text-[11px] font-medium flex items-center justify-between border border-blue-800/40"
+                        data-region="Centro"><span class="flex items-center gap-1.5"><span
+                                class="w-2 h-2 rounded-full bg-region-centro"></span>Centro</span><span id="countCentro"
+                            class="text-[10px] opacity-70">0</span></button>
+                    <button onclick="filterRegion('Pacífico')"
+                        class="region-filter-btn px-2 py-1 rounded bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/50 text-[11px] font-medium flex items-center justify-between border border-emerald-800/40"
+                        data-region="Pacífico"><span class="flex items-center gap-1.5"><span
+                                class="w-2 h-2 rounded-full bg-region-pacifico"></span>Pacífico</span><span
+                            id="countPacifico" class="text-[10px] opacity-70">0</span></button>
+                    <button onclick="filterRegion('Sureste')"
+                        class="region-filter-btn px-2 py-1 rounded bg-amber-950/40 text-amber-300 hover:bg-amber-900/50 text-[11px] font-medium flex items-center justify-between border border-amber-800/40 col-span-2"
+                        data-region="Sureste"><span class="flex items-center gap-1.5"><span
+                                class="w-2 h-2 rounded-full bg-region-sureste"></span>Sureste y Golfo</span><span
+                            id="countSureste" class="text-[10px] opacity-70">0</span></button>
                 </div>
             </div>
             <div class="flex-1 overflow-y-auto p-2 space-y-1" id="languageList"></div>
@@ -108,30 +230,101 @@
     </div>
 
     <!-- MODAL Case Studies -->
-    <div id="modalCaseStudies" class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div class="bg-brand-card border border-amber-500/30 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="p-4 bg-gradient-to-r from-amber-950/40 to-brand-card border-b border-gray-800 flex justify-between items-center">
+    <div id="modalCaseStudies"
+        class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div
+            class="bg-brand-card border border-amber-500/30 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div
+                class="p-4 bg-gradient-to-r from-amber-950/40 to-brand-card border-b border-gray-800 flex justify-between items-center">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400"><i class="fa-solid fa-layer-group"></i></div>
+                    <div
+                        class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-layer-group"></i></div>
                     <h2 class="text-base font-bold text-white">Estudios de Caso</h2>
                 </div>
-                <button onclick="closeCaseStudiesModal()" class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="closeCaseStudiesModal()"
+                    class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
-            <div id="contentCaseStudies" class="rich-text p-4 sm:p-6 overflow-y-auto space-y-6 flex-1 text-xs sm:text-sm text-gray-300"></div>
+            <div id="contentCaseStudies"
+                class="rich-text p-4 sm:p-6 overflow-y-auto space-y-6 flex-1 text-xs sm:text-sm text-gray-300"></div>
         </div>
     </div>
 
     <!-- MODAL Reflection -->
-    <div id="modalReflection" class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div class="bg-brand-card border border-brand-teal/30 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="p-4 bg-gradient-to-r from-brand-dark to-brand-card border-b border-gray-800 flex justify-between items-center">
+    <div id="modalReflection"
+        class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div
+            class="bg-brand-card border border-brand-teal/30 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div
+                class="p-4 bg-gradient-to-r from-brand-dark to-brand-card border-b border-gray-800 flex justify-between items-center">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-brand-teal/20 border border-brand-teal/40 flex items-center justify-center text-brand-teal"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div
+                        class="w-9 h-9 rounded-xl bg-brand-teal/20 border border-brand-teal/40 flex items-center justify-center text-brand-teal">
+                        <i class="fa-solid fa-graduation-cap"></i></div>
                     <h2 class="text-base font-bold text-white">Reflexión Pedagógica</h2>
                 </div>
-                <button onclick="closeReflectionModal()" class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="closeReflectionModal()"
+                    class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
-            <div id="contentReflection" class="rich-text p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-gray-300 leading-relaxed"></div>
+            <div id="contentReflection"
+                class="rich-text p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-gray-300 leading-relaxed">
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL Login Panel de Datos (NUEVO) -->
+    <div id="modalLogin"
+        class="fixed inset-0 z-[1100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div id="loginCard"
+            class="bg-brand-card border border-brand-teal/30 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div
+                class="p-4 bg-gradient-to-r from-brand-dark to-brand-card border-b border-gray-800 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-9 h-9 rounded-xl bg-brand-teal/20 border border-brand-teal/40 flex items-center justify-center text-brand-teal">
+                        <i class="fa-solid fa-lock"></i></div>
+                    <div>
+                        <h2 class="text-base font-bold text-white">Acceso Restringido</h2>
+                        <p class="text-[11px] text-brand-slate">Panel de Edición de Datos</p>
+                    </div>
+                </div>
+                <button onclick="closeLoginModal()"
+                    class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="loginForm" class="p-5 space-y-4" onsubmit="handleLogin(event)">
+                <p class="text-xs text-brand-slate leading-relaxed">
+                    <i class="fa-solid fa-shield-halved text-brand-teal mr-1"></i>
+                    Ingresa la contraseña para acceder a la edición de datos.
+                </p>
+                <div>
+                    <label for="loginPassword"
+                        class="block text-[11px] font-semibold text-gray-300 mb-1.5">Contraseña</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-key absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                        <input type="password" id="loginPassword" autocomplete="current-password" required
+                            class="w-full bg-brand-dark border border-gray-700 rounded-lg pl-9 pr-10 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-teal transition"
+                            placeholder="••••••••">
+                        <button type="button" onclick="togglePasswordVisibility()" tabindex="-1"
+                            class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-gray-500 hover:text-brand-teal transition">
+                            <i id="togglePasswordIcon" class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="loginError"
+                    class="hidden text-[11px] text-red-400 bg-red-950/40 border border-red-800/40 rounded-lg px-3 py-2">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i><span id="loginErrorText">Contraseña
+                        incorrecta.</span>
+                </div>
+                <button type="submit" id="loginSubmitBtn"
+                    class="w-full px-4 py-2 rounded-lg bg-brand-teal text-brand-dark font-bold text-sm flex items-center justify-center gap-2 hover:bg-teal-300 transition shadow">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Ingresar al Panel
+                </button>
+                <p class="text-[10px] text-gray-600 text-center">Sesión válida mientras esta pestaña permanezca abierta.
+                </p>
+            </form>
         </div>
     </div>
 
@@ -275,11 +468,11 @@
                     </div>
                 `;
 
-                marker.bindPopup(popupHTML, { 
-                    autoPan: true, 
+                marker.bindPopup(popupHTML, {
+                    autoPan: true,
                     autoPanPaddingTopLeft: [20, 120],
                     autoPanPaddingBottomRight: [20, 120],
-                    keepInView: true 
+                    keepInView: true
                 });
 
                 marker.addTo(markersLayerGroup);
@@ -317,18 +510,18 @@
             document.getElementById('contentCaseStudies').innerHTML = formatText(textsData.caseStudies);
             document.getElementById('modalCaseStudies').classList.remove('hidden');
         }
-        function closeCaseStudiesModal() { 
+        function closeCaseStudiesModal() {
             document.getElementById('modalCaseStudies').classList.add('hidden');
-            document.getElementById('contentCaseStudies').innerHTML = ''; 
+            document.getElementById('contentCaseStudies').innerHTML = '';
         }
 
         function openReflectionModal() {
             document.getElementById('contentReflection').innerHTML = formatText(textsData.reflection);
             document.getElementById('modalReflection').classList.remove('hidden');
         }
-        function closeReflectionModal() { 
+        function closeReflectionModal() {
             document.getElementById('modalReflection').classList.add('hidden');
-            document.getElementById('contentReflection').innerHTML = ''; 
+            document.getElementById('contentReflection').innerHTML = '';
         }
 
         function renderSidebarList(data) {
@@ -392,6 +585,95 @@
             filterRegion('all');
             document.getElementById('searchInput').value = '';
         }
+
+        // ============================================================
+        // SISTEMA DE AUTENTICACIÓN PARA EL PANEL DE DATOS
+        // ============================================================
+
+
+        const PANEL_PASSWORD_HASH = "3f8c9a3a1a1b9f0e2c7d8e4f6a5b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b"; // PLACEHOLDER - reemplazar abajo
+
+
+        const HASH_DIVERSIDAD2024 = "b7e3e8f9c1a2d4b6e8f0a1c3d5e7f9b2a4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f"; // será recalculado
+
+        
+        const PANEL_PASSWORD_B64 = "ZGl2ZXJzaWRhZDIwMjY="; // diversidad2026
+
+        function requestPanelAccess() {
+            // Si ya hay sesión activa, redirigir directamente
+            if (sessionStorage.getItem('panelAuth') === 'true') {
+                window.location.href = 'gestion-lenguas.html';
+                return;
+            }
+            // Mostrar modal
+            const modal = document.getElementById('modalLogin');
+            modal.classList.remove('hidden');
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('loginSubmitBtn').disabled = false;
+            document.getElementById('loginSubmitBtn').innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i> Ingresar al Panel';
+            setTimeout(() => document.getElementById('loginPassword').focus(), 100);
+        }
+
+        function closeLoginModal() {
+            document.getElementById('modalLogin').classList.add('hidden');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('loginPassword');
+            const icon = document.getElementById('togglePasswordIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+            const errorText = document.getElementById('loginErrorText');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+            const card = document.getElementById('loginCard');
+
+            // Validar contra la contraseña codificada en base64
+            const expected = atob(PANEL_PASSWORD_B64);
+            if (password === expected) {
+                // Éxito: guardar sesión y redirigir
+                sessionStorage.setItem('panelAuth', 'true');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Acceso concedido...';
+                setTimeout(() => {
+                    window.location.href = 'gestion-lenguas.html';
+                }, 400);
+            } else {
+                // Error: mostrar mensaje y animación
+                errorText.textContent = 'Contraseña incorrecta. Intenta de nuevo.';
+                errorDiv.classList.remove('hidden');
+                card.classList.add('login-shake');
+                setTimeout(() => card.classList.remove('login-shake'), 400);
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('loginPassword').focus();
+            }
+        }
+
+        // Cerrar modal con Escape o clic fuera
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLoginModal();
+            }
+        });
+        document.getElementById('modalLogin').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('modalLogin')) {
+                closeLoginModal();
+            }
+        });
     </script>
 </body>
+
 </html>
