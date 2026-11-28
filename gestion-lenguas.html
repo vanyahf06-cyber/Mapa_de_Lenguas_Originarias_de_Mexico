@@ -21,33 +21,112 @@
     </script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0A192F; color: #E6F1FF; }
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #0A192F; }
-        ::-webkit-scrollbar-thumb { background: #233554; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #64FFDA; }
-        .data-row:hover { background-color: #112240; }
-        .input-field { background-color: #0A192F; border: 1px solid #233554; color: #E6F1FF; }
-        .input-field:focus { border-color: #64FFDA; outline: none; }
-        
-        .rich-text { min-height: 200px; max-height: 300px; overflow-y: auto; outline: none; line-height: 1.6; }
-        .rich-text h2 { font-size: 1.5rem; font-weight: bold; color: #FDCB6E; margin-top: 1rem; margin-bottom: 0.5rem; border-bottom: 1px solid #233554; padding-bottom: 0.25rem; }
-        .rich-text h3 { font-size: 1.2rem; font-weight: bold; color: #64FFDA; margin-top: 0.75rem; margin-bottom: 0.5rem; }
-        .rich-text p { margin-bottom: 0.75rem; }
-        .rich-text ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
-        .rich-text li { margin-bottom: 0.25rem; }
-        .rich-text a { color: #64FFDA; text-decoration: underline; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0A192F;
+            color: #E6F1FF;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0A192F;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #233554;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64FFDA;
+        }
+
+        .data-row:hover {
+            background-color: #112240;
+        }
+
+        .input-field {
+            background-color: #0A192F;
+            border: 1px solid #233554;
+            color: #E6F1FF;
+        }
+
+        .input-field:focus {
+            border-color: #64FFDA;
+            outline: none;
+        }
+
+        .rich-text {
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+            outline: none;
+            line-height: 1.6;
+        }
+
+        .rich-text h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FDCB6E;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #233554;
+            padding-bottom: 0.25rem;
+        }
+
+        .rich-text h3 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #64FFDA;
+            margin-top: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rich-text p {
+            margin-bottom: 0.75rem;
+        }
+
+        .rich-text ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .rich-text li {
+            margin-bottom: 0.25rem;
+        }
+
+        .rich-text a {
+            color: #64FFDA;
+            text-decoration: underline;
+        }
     </style>
 </head>
 
 <body class="h-full flex flex-col overflow-hidden bg-brand-dark">
 
-    <header class="bg-brand-card border-b border-gray-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+    <!-- Overlay de verificación de sesión (se oculta si hay sesión) -->
+    <div id="authGuard" class="fixed inset-0 z-[2000] bg-brand-dark flex flex-col items-center justify-center gap-3">
+        <div
+            class="w-12 h-12 rounded-xl bg-brand-teal/10 border border-brand-teal/30 flex items-center justify-center text-brand-teal text-2xl">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+        <p class="text-sm text-brand-slate">Verificando acceso...</p>
+    </div>
+
+    <header
+        class="bg-brand-card border-b border-gray-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
         <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-brand-teal/10 border border-brand-teal/30 flex items-center justify-center text-brand-teal text-xl shadow-lg">
+            <div
+                class="w-10 h-10 rounded-xl bg-brand-teal/10 border border-brand-teal/30 flex items-center justify-center text-brand-teal text-xl shadow-lg">
                 <i class="fa-solid fa-database"></i>
             </div>
             <div>
@@ -55,147 +134,265 @@
             </div>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-            <button onclick="openTextsModal()" class="px-3 py-1.5 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-semibold flex items-center gap-2 transition">
+            <button onclick="openTextsModal()"
+                class="px-3 py-1.5 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-semibold flex items-center gap-2 transition">
                 <i class="fa-solid fa-file-pen"></i><span>Editar Textos</span>
             </button>
-            <a href="index.html" class="px-3 py-1.5 rounded-lg bg-gray-500/10 hover:bg-gray-500/20 border border-gray-500/30 text-gray-300 text-xs font-semibold flex items-center gap-2 transition">
+            <a href="index.html"
+                class="px-3 py-1.5 rounded-lg bg-gray-500/10 hover:bg-gray-500/20 border border-gray-500/30 text-gray-300 text-xs font-semibold flex items-center gap-2 transition">
                 <i class="fa-solid fa-map"></i><span>Volver al Mapa</span>
             </a>
-            <button onclick="exportData()" class="px-3 py-1.5 rounded-lg bg-brand-teal/10 hover:bg-brand-teal/20 border border-brand-teal/30 text-brand-teal text-xs font-semibold flex items-center gap-2 transition">
+            <button onclick="exportData()"
+                class="px-3 py-1.5 rounded-lg bg-brand-teal/10 hover:bg-brand-teal/20 border border-brand-teal/30 text-brand-teal text-xs font-semibold flex items-center gap-2 transition">
                 <i class="fa-solid fa-download"></i><span>Exportar JSON</span>
+            </button>
+            <!-- NUEVO: Botón de cerrar sesión -->
+            <button onclick="logoutPanel()"
+                class="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-semibold flex items-center gap-2 transition">
+                <i class="fa-solid fa-right-from-bracket"></i><span>Cerrar Sesión</span>
             </button>
         </div>
     </header>
 
     <div class="flex-1 flex flex-col p-4 gap-4 overflow-hidden">
-        <div class="bg-brand-card/95 backdrop-blur border border-gray-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div
+            class="bg-brand-card/95 backdrop-blur border border-gray-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div class="relative flex-1 min-w-[200px]">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                <input type="text" id="searchInput" placeholder="Buscar por nombre, familia..." class="w-full bg-brand-dark border border-gray-700 rounded-lg pl-9 pr-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-teal transition">
+                <i
+                    class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                <input type="text" id="searchInput" placeholder="Buscar por nombre, familia..."
+                    class="w-full bg-brand-dark border border-gray-700 rounded-lg pl-9 pr-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-teal transition">
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-                <button onclick="triggerJsonUpload()" class="px-4 py-2 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 text-blue-300 text-sm font-semibold flex items-center gap-2 transition">
+                <button onclick="triggerJsonUpload()"
+                    class="px-4 py-2 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 text-blue-300 text-sm font-semibold flex items-center gap-2 transition">
                     <i class="fa-solid fa-upload"></i><span>Importar JSON</span>
                 </button>
                 <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="handleJsonUpload(event)">
-                <button onclick="addNewEntry()" class="px-4 py-2 rounded-lg bg-green-500/20 hover:bg-green-500/30 border border-green-500/30 text-green-300 text-sm font-semibold flex items-center gap-2 transition">
+                <button onclick="addNewEntry()"
+                    class="px-4 py-2 rounded-lg bg-green-500/20 hover:bg-green-500/30 border border-green-500/30 text-green-300 text-sm font-semibold flex items-center gap-2 transition">
                     <i class="fa-solid fa-plus"></i><span>Añadir Lengua</span>
                 </button>
             </div>
         </div>
 
-        <div class="flex-1 bg-brand-card/95 backdrop-blur border border-gray-800 rounded-xl overflow-hidden flex flex-col">
+        <div
+            class="flex-1 bg-brand-card/95 backdrop-blur border border-gray-800 rounded-xl overflow-hidden flex flex-col">
             <div class="overflow-auto flex-1">
                 <table class="w-full text-left text-sm">
                     <thead class="bg-brand-dark sticky top-0 z-10">
                         <tr>
-                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">#</th>
-                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">Nombre</th>
-                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">Familia</th>
-                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">Agrupación</th>
-                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">Variante</th>
-                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">Coordenadas</th>
-                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">Región</th>
-                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">Multimedia</th>
-                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider text-right">Acciones</th>
+                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">#
+                            </th>
+                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">
+                                Nombre</th>
+                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">
+                                Familia</th>
+                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">
+                                Agrupación</th>
+                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">
+                                Variante</th>
+                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">
+                                Coordenadas</th>
+                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">
+                                Región</th>
+                            <th class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider">
+                                Multimedia</th>
+                            <th
+                                class="px-3 py-2 text-[10px] font-semibold text-brand-slate uppercase tracking-wider text-right">
+                                Acciones</th>
                         </tr>
                     </thead>
                     <tbody id="dataTableBody" class="divide-y divide-gray-800/50"></tbody>
                 </table>
             </div>
-            <div class="p-2 border-t border-gray-800 bg-brand-dark/50 text-[10px] text-brand-slate flex justify-between items-center">
+            <div
+                class="p-2 border-t border-gray-800 bg-brand-dark/50 text-[10px] text-brand-slate flex justify-between items-center">
                 <span>Mostrando <span id="visibleCount">0</span> de <span id="totalRecords">0</span> registros</span>
             </div>
         </div>
     </div>
 
     <!-- MODAL EDITAR TEXTOS -->
-    <div id="textsModal" class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div class="bg-brand-card border border-purple-500/30 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+    <div id="textsModal"
+        class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div
+            class="bg-brand-card border border-purple-500/30 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             <div class="p-4 border-b border-gray-800 flex justify-between items-center bg-purple-950/20">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400"><i class="fa-solid fa-file-pen"></i></div>
+                    <div
+                        class="w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400">
+                        <i class="fa-solid fa-file-pen"></i></div>
                     <h2 class="text-base font-bold text-white">Editar Textos Informativos</h2>
                 </div>
-                <button onclick="closeTextsModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="closeTextsModal()" class="text-gray-400 hover:text-white"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-8 flex-1">
                 <div>
                     <label class="block text-sm font-bold text-amber-400 mb-2">Contenido de "Estudios de Caso"</label>
                     <div class="border border-gray-700 rounded-lg overflow-hidden flex flex-col">
                         <div class="bg-brand-dark p-1 flex gap-1 border-b border-gray-700">
-                            <button onclick="formatDoc('formatBlock', 'H2')" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">H2</button>
-                            <button onclick="formatDoc('formatBlock', 'H3')" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">H3</button>
-                            <button onclick="formatDoc('formatBlock', 'P')" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">P</button>
+                            <button onclick="formatDoc('formatBlock', 'H2')"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">H2</button>
+                            <button onclick="formatDoc('formatBlock', 'H3')"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">H3</button>
+                            <button onclick="formatDoc('formatBlock', 'P')"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">P</button>
                             <div class="w-px h-5 bg-gray-600 mx-1"></div>
-                            <button onclick="formatDoc('bold')" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white font-bold">B</button>
-                            <button onclick="formatDoc('insertUnorderedList')" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white"><i class="fa-solid fa-list-ul"></i></button>
+                            <button onclick="formatDoc('bold')"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white font-bold">B</button>
+                            <button onclick="formatDoc('insertUnorderedList')"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white"><i
+                                    class="fa-solid fa-list-ul"></i></button>
                             <div class="w-px h-5 bg-gray-600 mx-1"></div>
-                            <button onclick="addLink()" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-brand-teal"><i class="fa-solid fa-link"></i> Link</button>
-                            <button onclick="addYouTube()" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-red-400"><i class="fa-brands fa-youtube"></i> Insertar YouTube</button>
+                            <button onclick="addLink()"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-brand-teal"><i
+                                    class="fa-solid fa-link"></i> Link</button>
+                            <button onclick="addYouTube()"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-red-400"><i
+                                    class="fa-brands fa-youtube"></i> Insertar YouTube</button>
                         </div>
-                        <div id="editorCase" contenteditable="true" class="rich-text p-3 text-sm text-gray-300 bg-brand-dark"></div>
+                        <div id="editorCase" contenteditable="true"
+                            class="rich-text p-3 text-sm text-gray-300 bg-brand-dark"></div>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-bold text-brand-teal mb-2">Contenido de "Reflexión Pedagógica"</label>
+                    <label class="block text-sm font-bold text-brand-teal mb-2">Contenido de "Reflexión
+                        Pedagógica"</label>
                     <div class="border border-gray-700 rounded-lg overflow-hidden flex flex-col">
                         <div class="bg-brand-dark p-1 flex gap-1 border-b border-gray-700">
-                            <button onclick="formatDoc('formatBlock', 'H2')" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">H2</button>
-                            <button onclick="formatDoc('formatBlock', 'H3')" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">H3</button>
-                            <button onclick="formatDoc('formatBlock', 'P')" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">P</button>
+                            <button onclick="formatDoc('formatBlock', 'H2')"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">H2</button>
+                            <button onclick="formatDoc('formatBlock', 'H3')"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">H3</button>
+                            <button onclick="formatDoc('formatBlock', 'P')"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white">P</button>
                             <div class="w-px h-5 bg-gray-600 mx-1"></div>
-                            <button onclick="formatDoc('bold')" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white font-bold">B</button>
-                            <button onclick="formatDoc('insertUnorderedList')" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white"><i class="fa-solid fa-list-ul"></i></button>
+                            <button onclick="formatDoc('bold')"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white font-bold">B</button>
+                            <button onclick="formatDoc('insertUnorderedList')"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-white"><i
+                                    class="fa-solid fa-list-ul"></i></button>
                             <div class="w-px h-5 bg-gray-600 mx-1"></div>
-                            <button onclick="addLink()" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-brand-teal"><i class="fa-solid fa-link"></i> Link</button>
-                            <button onclick="addYouTube()" class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-red-400"><i class="fa-brands fa-youtube"></i> Insertar YouTube</button>
+                            <button onclick="addLink()"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-brand-teal"><i
+                                    class="fa-solid fa-link"></i> Link</button>
+                            <button onclick="addYouTube()"
+                                class="px-2 py-1 text-xs hover:bg-gray-700 rounded text-red-400"><i
+                                    class="fa-brands fa-youtube"></i> Insertar YouTube</button>
                         </div>
-                        <div id="editorReflection" contenteditable="true" class="rich-text p-3 text-sm text-gray-300 bg-brand-dark"></div>
+                        <div id="editorReflection" contenteditable="true"
+                            class="rich-text p-3 text-sm text-gray-300 bg-brand-dark"></div>
                     </div>
                 </div>
             </div>
             <div class="p-4 border-t border-gray-800 bg-brand-dark flex justify-end gap-2">
-                <button onclick="closeTextsModal()" class="px-4 py-2 rounded-lg bg-gray-700 text-white font-bold text-xs hover:bg-gray-600 transition">Cancelar</button>
-                <button onclick="saveTexts()" class="px-5 py-2 rounded-xl bg-purple-500 text-white font-bold text-xs hover:bg-purple-400 transition">Guardar Textos</button>
+                <button onclick="closeTextsModal()"
+                    class="px-4 py-2 rounded-lg bg-gray-700 text-white font-bold text-xs hover:bg-gray-600 transition">Cancelar</button>
+                <button onclick="saveTexts()"
+                    class="px-5 py-2 rounded-xl bg-purple-500 text-white font-bold text-xs hover:bg-purple-400 transition">Guardar
+                    Textos</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL EDITAR LENGUA -->
-    <div id="editModal" class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div class="bg-brand-card border border-gray-700 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+    <div id="editModal"
+        class="fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div
+            class="bg-brand-card border border-gray-700 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             <div class="p-4 border-b border-gray-800 flex justify-between items-center">
                 <h2 class="text-base font-bold text-white" id="modalTitle">Editar Lengua</h2>
-                <button onclick="closeEditModal()" class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="closeEditModal()"
+                    class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white flex items-center justify-center transition"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 flex-1">
                 <input type="hidden" id="editId">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Nombre</label><input type="text" id="editName" class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
-                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Región</label><select id="editRegion" class="input-field w-full rounded-lg px-3 py-2 text-sm"><option value="Norte">Norte</option><option value="Centro">Centro</option><option value="Pacífico">Pacífico</option><option value="Sureste">Sureste</option></select></div>
-                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Familia Lingüística</label><input type="text" id="editFamily" class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
-                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Agrupación</label><input type="text" id="editGroup" class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
-                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-brand-slate mb-1">Variante Lingüística</label><input type="text" id="editVariant" class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
-                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-brand-slate mb-1">Estado / Presencia</label><input type="text" id="editState" class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
-                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Latitud</label><input type="number" step="0.0001" id="editLat" class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
-                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Longitud</label><input type="number" step="0.0001" id="editLng" class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
-                    
-                    <div class="sm:col-span-2 border-t border-gray-800 pt-3 mt-2"><h3 class="text-sm font-bold text-brand-teal mb-2"><i class="fa-solid fa-photo-film"></i> Configuración de Video</h3></div>
-                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Tipo de Multimedia</label><select id="editMediaType" class="input-field w-full rounded-lg px-3 py-2 text-sm"><option value="external">Link Externo</option><option value="mp4">MP4 Local / R2</option><option value="youtube">Video de YouTube</option></select></div>
-                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Ruta o URL</label><input type="text" id="editMediaUrl" class="input-field w-full rounded-lg px-3 py-2 text-sm" placeholder="Ej: https://pub...r2.dev/1.mp4"></div>
-                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-brand-slate mb-1">URL Original (Link Externo o YouTube)</label><input type="url" id="editAudioUrl" class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
-                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-brand-slate mb-1">Descripción</label><textarea id="editDesc" rows="2" class="input-field w-full rounded-lg px-3 py-2 text-sm"></textarea></div>
+                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Nombre</label><input
+                            type="text" id="editName" class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Región</label><select
+                            id="editRegion" class="input-field w-full rounded-lg px-3 py-2 text-sm">
+                            <option value="Norte">Norte</option>
+                            <option value="Centro">Centro</option>
+                            <option value="Pacífico">Pacífico</option>
+                            <option value="Sureste">Sureste</option>
+                        </select></div>
+                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Familia
+                            Lingüística</label><input type="text" id="editFamily"
+                            class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Agrupación</label><input
+                            type="text" id="editGroup" class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
+                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-brand-slate mb-1">Variante
+                            Lingüística</label><input type="text" id="editVariant"
+                            class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
+                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-brand-slate mb-1">Estado /
+                            Presencia</label><input type="text" id="editState"
+                            class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Latitud</label><input
+                            type="number" step="0.0001" id="editLat"
+                            class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Longitud</label><input
+                            type="number" step="0.0001" id="editLng"
+                            class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
+
+                    <div class="sm:col-span-2 border-t border-gray-800 pt-3 mt-2">
+                        <h3 class="text-sm font-bold text-brand-teal mb-2"><i class="fa-solid fa-photo-film"></i>
+                            Configuración de Video</h3>
+                    </div>
+                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Tipo de
+                            Multimedia</label><select id="editMediaType"
+                            class="input-field w-full rounded-lg px-3 py-2 text-sm">
+                            <option value="external">Link Externo</option>
+                            <option value="mp4">MP4 Local / R2</option>
+                            <option value="youtube">Video de YouTube</option>
+                        </select></div>
+                    <div><label class="block text-xs font-semibold text-brand-slate mb-1">Ruta o URL</label><input
+                            type="text" id="editMediaUrl" class="input-field w-full rounded-lg px-3 py-2 text-sm"
+                            placeholder="Ej: https://pub...r2.dev/1.mp4"></div>
+                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-brand-slate mb-1">URL
+                            Original (Link Externo o YouTube)</label><input type="url" id="editAudioUrl"
+                            class="input-field w-full rounded-lg px-3 py-2 text-sm"></div>
+                    <div class="sm:col-span-2"><label
+                            class="block text-xs font-semibold text-brand-slate mb-1">Descripción</label><textarea
+                            id="editDesc" rows="2" class="input-field w-full rounded-lg px-3 py-2 text-sm"></textarea>
+                    </div>
                 </div>
             </div>
             <div class="p-4 border-t border-gray-800 bg-brand-dark flex justify-end gap-2">
-                <button onclick="closeEditModal()" class="px-4 py-2 rounded-lg bg-gray-700 text-white font-bold text-xs hover:bg-gray-600 transition">Cancelar</button>
-                <button onclick="saveEntry()" class="px-5 py-2 rounded-xl bg-brand-teal text-brand-dark font-bold text-xs hover:bg-teal-300 transition">Guardar Cambios</button>
+                <button onclick="closeEditModal()"
+                    class="px-4 py-2 rounded-lg bg-gray-700 text-white font-bold text-xs hover:bg-gray-600 transition">Cancelar</button>
+                <button onclick="saveEntry()"
+                    class="px-5 py-2 rounded-xl bg-brand-teal text-brand-dark font-bold text-xs hover:bg-teal-300 transition">Guardar
+                    Cambios</button>
             </div>
         </div>
     </div>
 
     <script>
+            // ============================================================
+            // VERIFICACIÓN DE SESIÓN (NUEVO)
+            // Se ejecuta antes que cualquier otra lógica del panel.
+            // ============================================================
+            (function guardPanel() {
+                if (sessionStorage.getItem('panelAuth') !== 'true') {
+                    // No autenticado: redirigir al mapa
+                    window.location.replace('index.html');
+                } else {
+                    // Autenticado: ocultar overlay
+                    const guard = document.getElementById('authGuard');
+                    if (guard) guard.classList.add('hidden');
+                }
+            })();
+
+        // Cerrar sesión
+        function logoutPanel() {
+            sessionStorage.removeItem('panelAuth');
+            window.location.href = 'index.html';
+        }
+
         // ============================================================
         // DATOS INCRUSTADOS
         // ============================================================
@@ -316,7 +513,7 @@
             document.getElementById('textsModal').classList.remove('hidden');
         }
         function closeTextsModal() { document.getElementById('textsModal').classList.add('hidden'); }
-        
+
         function saveTexts() {
             textsData.caseStudies = document.getElementById('editorCase').innerHTML;
             textsData.reflection = document.getElementById('editorReflection').innerHTML;
@@ -359,7 +556,7 @@
                     }));
 
                     if (currentData.length > 0 && !confirm(`¿Reemplazar registros actuales?`)) return;
-                    
+
                     currentData = normalized;
                     saveData();
 
@@ -367,7 +564,7 @@
 
                     renderTable(); applyFilters();
                     alert(`✅ Importación exitosa.`);
-                } catch (err) { alert(`❌ Error: ${err.message}`); } 
+                } catch (err) { alert(`❌ Error: ${err.message}`); }
                 finally { event.target.value = ''; }
             };
             reader.readAsText(file);
@@ -427,9 +624,9 @@
 
         function applyFilters() {
             const term = document.getElementById('searchInput').value.toLowerCase().trim();
-            const filtered = currentData.filter(item => 
-                item.name.toLowerCase().includes(term) || 
-                item.family.toLowerCase().includes(term) || 
+            const filtered = currentData.filter(item =>
+                item.name.toLowerCase().includes(term) ||
+                item.family.toLowerCase().includes(term) ||
                 item.variant.toLowerCase().includes(term)
             );
             renderTable(filtered);
@@ -500,4 +697,5 @@
         document.getElementById('textsModal').addEventListener('click', (e) => { if (e.target === document.getElementById('textsModal')) closeTextsModal(); });
     </script>
 </body>
+
 </html>
